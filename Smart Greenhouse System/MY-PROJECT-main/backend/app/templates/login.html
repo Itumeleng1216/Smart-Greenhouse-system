@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <form method="POST" class="login-card">
+        <h2 class="login-title">Login</h2>
+        <p class="login-subtitle">
+          Enter your email below to login to your account
+        </p>
+
+        {% with messages = get_flashed_messages() %} {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+          <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %} {% endwith %}
+
+        <label for="username" class="form-label">Email</label>
+        <input
+          type="text"
+          name="username"
+          placeholder="m@example.com"
+          class="form-input"
+        />
+
+        <div class="password-row">
+          <label for="password" class="form-label">Password</label>
+          <a href="#" class="forgot-link">Forgot your password?</a>
+        </div>
+        <input type="password" name="password" class="form-input" />
+
+        <input type="submit" value="Login" class="btn-primary" />
+
+        <p class="signup-link">
+          Don't have an account? <a href="/register">Sign up</a>
+        </p>
+      </form>
+    </div>
+  </body>
+</html>

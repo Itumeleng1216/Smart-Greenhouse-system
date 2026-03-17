@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="flex-row">
+        <h2 style="margin-right: auto">Welcome, {{ username }}!</h2>
+        <a class="btn btn-dark" href="/logout">Logout</a>
+      </div>
+
+      <p>This is your dashboard.</p>
+
+      <h3>Latest Sensor Data</h3>
+      <div id="sensor-container" class="card-container"></div>
+    </div>
+
+    <script>
+      async function fetchSensorData() {
+        try {
+          const res = await fetch("/sensor_data");
+          const data = await res.json();
+          const sensors = data.sensors || [];
+          const container = document.getElementById("sensor-container");
+
+          container.innerHTML = "";
+
+          sensors.forEach((sensor) => {
+            const card = document.createElement("div");
+            card.className = "sensor-card";
+            card.innerHTML = `
+              <h4>Sensor Name: ${sensor.name}</h4>
+              ${
+                sensor.name === "IR Obstacle Sensor"
+                  ? `<p><strong>Value:</strong> ${
+                      sensor.value === 1 ? "True" : "False"
+                    }</p>`
+                  : `<p><strong>Value:</strong> ${sensor.value}</p>`
+              }
+              <p><strong>Group ID:</strong> ${sensor.id}</p>
+              <p><strong>Created At:</strong> ${sensor.create_at}</p>
+            `;
+            container.appendChild(card);
+          });
+        } catch (err) {
+          console.error("Error fetching sensor data:", err);
+        }
+      }
+
+      fetchSensorData();
+      setInterval(fetchSensorData, 1000);
+    </script>
+  </body>
+</html>

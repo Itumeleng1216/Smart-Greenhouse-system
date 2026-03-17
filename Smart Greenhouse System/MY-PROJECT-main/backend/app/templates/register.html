@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script>
+      function toggleGroupField() {
+        const roleSelect = document.getElementById("role");
+        const groupDiv = document.getElementById("group-field");
+        if (roleSelect.value === "User") {
+          groupDiv.style.display = "block";
+        } else {
+          groupDiv.style.display = "none";
+        }
+      }
+
+      window.onload = function () {
+        toggleGroupField();
+      };
+    </script>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Register</h2>
+      <p class="form-subtext">Create a new account to access the dashboard</p>
+
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <ul class="flash-messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %} {% endwith %}
+
+      <form method="POST" class="form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" name="username" id="username" class="form-input" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select
+            name="role"
+            id="role"
+            onchange="toggleGroupField()"
+            class="form-input"
+          >
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+          </select>
+        </div>
+
+        <div id="group-field" class="form-group">
+          <label for="group">Group</label>
+          <select name="group" id="group" class="form-input">
+            {% for g in groups %}
+            <option value="{{ g.get('id') }}">{{ g.get('name') }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Register</button>
+      </form>
+
+      <p class="form-footer">
+        Already have an account? <a href="/login">Login here</a>
+      </p>
+    </div>
+  </body>
+</html>
